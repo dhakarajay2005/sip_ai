@@ -1,13 +1,1239 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><h1>
-        Ajay kirargit
-    </h1></title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ajay Dhakar — IoT & Embedded Systems Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-black: #0a0a0a;
+      --bg-panel: #111111;
+      --bg-card: #161616;
+      --crimson: #b91616;
+      --crimson-bright: #e01e1e;
+      --crimson-dark: #4a0808;
+      --text-white: #f5f5f5;
+      --text-muted: #8c8c8c;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-black);
+      color: var(--text-white);
+      font-family: 'Inter', sans-serif;
+    }
+
+    body {
+      overflow-x: hidden;
+      background: var(--bg-black);
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    /* Sparkle Icon */
+    .sparkle {
+      color: var(--crimson-bright);
+      display: inline-block;
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    /* ================= HERO SECTION ================= */
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      background: radial-gradient(circle at 52% 38%, rgba(185, 22, 22, 0.18), transparent 58%), var(--bg-black);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+      overflow: hidden;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-top: 26px;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      position: relative;
+      z-index: 10;
+    }
+
+    .topbar-left span {
+      display: block;
+      line-height: 1.45;
+    }
+
+    .topbar-left .role-top {
+      color: var(--crimson-bright);
+      font-weight: 600;
+    }
+
+    .topbar-left .role-sub {
+      color: var(--text-muted);
+    }
+
+    .topbar-nav {
+      display: flex;
+      gap: 24px;
+      color: var(--text-muted);
+    }
+
+    .topbar-nav a:hover {
+      color: var(--text-white);
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Giant Background PORTFOLIO Wordmark */
+    .hero-backdrop-text {
+      position: absolute;
+      top: 52px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(115px, 21.5vw, 295px);
+      line-height: 0.88;
+      letter-spacing: 0.01em;
+      text-transform: uppercase;
+      background: linear-gradient(180deg, #cf1919 0%, #7d0c0c 62%, #1d0404 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      user-select: none;
+      pointer-events: none;
+      white-space: nowrap;
+      z-index: 1;
+    }
+
+    /* Hero Main Grid */
+    .hero-grid {
+      position: relative;
+      z-index: 5;
+      display: grid;
+      grid-template-columns: 1fr 1.2fr 0.8fr;
+      align-items: end;
+      gap: 24px;
+      padding-top: 90px;
+    }
+
+    /* Left Identity Column */
+    .hero-left {
+      padding-bottom: 44px;
+    }
+
+    .script-hello {
+      font-family: 'Caveat', cursive;
+      font-size: 36px;
+      color: var(--text-white);
+      margin-bottom: -6px;
+      display: block;
+    }
+
+    .hero-name {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(62px, 7.2vw, 96px);
+      line-height: 0.92;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      color: var(--text-white);
+      margin-bottom: 14px;
+    }
+
+    .hero-subtitle {
+      font-family: 'Anton', sans-serif;
+      font-size: 20px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--crimson-bright);
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .hero-bio {
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--text-muted);
+      max-width: 300px;
+      margin-bottom: 24px;
+    }
+
+    .availability-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #cccccc;
+    }
+
+    .availability-pill .globe-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--crimson-bright), var(--crimson-dark));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+    }
+
+    /* Center Portrait Column */
+    .hero-center {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+    }
+
+    .portrait-frame {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      height: 560px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Replace src with your local 51106.jpg file path */
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 14%;
+      filter: contrast(1.08) saturate(0.88) brightness(0.94);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 68%, rgba(0,0,0,0) 100%);
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 68%, rgba(0,0,0,0) 100%);
+    }
+
+    .portrait-rim-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 35%, rgba(224, 30, 30, 0.22), transparent 65%);
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+
+    /* Right Stats & Tagline Column */
+    .hero-right {
+      padding-bottom: 44px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .floating-tagline {
+      margin-top: 120px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: #b5b5b5;
+    }
+
+    .tagline-ring {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(224, 30, 30, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: rgba(185, 22, 22, 0.12);
+    }
+
+    .stats-list {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .stat-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .stat-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .stat-num {
+      font-family: 'Anton', sans-serif;
+      font-size: 36px;
+      color: var(--crimson-bright);
+      line-height: 1;
+      min-width: 68px;
+    }
+
+    .stat-label {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* ================= SELECTED PROJECTS ================= */
+    .projects-section {
+      padding: 68px 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .section-title-bar {
+      font-family: 'Inter', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .view-all-link {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: color 0.2s;
+    }
+
+    .view-all-link:hover {
+      color: var(--crimson-bright);
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .project-card {
+      group: true;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-thumb {
+      position: relative;
+      height: 205px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .project-card:hover .project-thumb {
+      border-color: var(--crimson-bright);
+      transform: translateY(-4px);
+    }
+
+    /* Card 1 Dark Hardware Theme */
+    .thumb-dark {
+      background: linear-gradient(135deg, #0d0d0d 0%, #1c0808 100%);
+    }
+
+    /* Card 2 Light Contrast Theme (matching middle reference card) */
+    .thumb-light {
+      background: #e9e6e1;
+      color: #141414;
+    }
+
+    /* Card 3 Crimson Editorial Theme */
+    .thumb-crimson {
+      background: linear-gradient(135deg, #161616 35%, #5e0b0b 100%);
+    }
+
+    .thumb-badge {
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.75;
+      font-weight: 600;
+    }
+
+    .thumb-headline {
+      font-family: 'Anton', sans-serif;
+      font-size: 26px;
+      line-height: 1.05;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      max-width: 80%;
+    }
+
+    .thumb-light .thumb-headline {
+      font-family: 'Inter', sans-serif;
+      font-weight: 700;
+      text-transform: none;
+      font-size: 22px;
+      letter-spacing: -0.02em;
+    }
+
+    .thumb-specs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .thumb-specs span {
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 2px;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .thumb-light .thumb-specs span {
+      background: rgba(0, 0, 0, 0.08);
+      color: #222;
+    }
+
+    .project-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 16px;
+    }
+
+    .project-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .project-index {
+      font-family: 'Anton', sans-serif;
+      font-size: 30px;
+      color: var(--crimson-bright);
+      line-height: 1;
+    }
+
+    .project-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .project-cat {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .project-arrow {
+      color: var(--text-muted);
+      font-size: 18px;
+      transition: transform 0.25s, color 0.25s;
+    }
+
+    .project-card:hover .project-arrow {
+      color: var(--crimson-bright);
+      transform: translateX(5px);
+    }
+
+    /* ================= MIDDLE 3-COLUMN SPLIT ================= */
+    .split-section {
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr 0.8fr;
+    }
+
+    .split-col {
+      padding: 58px 32px;
+      border-right: 1px solid var(--border-subtle);
+    }
+
+    .split-col:first-child {
+      padding-left: 0;
+    }
+
+    .split-col:last-child {
+      border-right: none;
+    }
+
+    .col-heading {
+      font-size: 18px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 26px;
+    }
+
+    .sub-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--crimson-bright);
+      margin-bottom: 16px;
+    }
+
+    /* Education Rows */
+    .edu-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .edu-degree {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-white);
+      margin-bottom: 4px;
+    }
+
+    .edu-inst {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .edu-year {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--crimson-bright);
+      white-space: nowrap;
+    }
+
+    /* Skills Tag Matrix */
+    .skills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .skill-chip {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 8px 12px;
+      background: #141414;
+      border: 1px solid var(--border-subtle);
+      color: #d4d4d4;
+      transition: all 0.2s;
+    }
+
+    .skill-chip:hover {
+      border-color: var(--crimson-bright);
+      color: var(--text-white);
+      background: rgba(185, 22, 22, 0.14);
+    }
+
+    /* Work Process Timeline */
+    .process-list {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .process-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      position: relative;
+    }
+
+    .step-num {
+      font-family: 'Anton', sans-serif;
+      font-size: 16px;
+      color: var(--crimson-bright);
+      min-width: 22px;
+      padding-top: 7px;
+    }
+
+    .step-icon-box {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(224, 30, 30, 0.55);
+      background: rgba(185, 22, 22, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--crimson-bright);
+      flex-shrink: 0;
+      position: relative;
+      z-index: 2;
+    }
+
+    .process-step:not(:last-child) .step-icon-box::after {
+      content: "";
+      position: absolute;
+      top: 36px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 1px;
+      height: 30px;
+      background: rgba(224, 30, 30, 0.28);
+    }
+
+    .step-title {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--crimson-bright);
+      margin-bottom: 3px;
+    }
+
+    .step-desc {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    /* Right Crimson Quote Panel */
+    .quote-panel {
+      background: linear-gradient(160deg, #5c0909 0%, #2a0404 55%, #120202 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 58px 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quote-marks {
+      font-family: 'Anton', sans-serif;
+      font-size: 54px;
+      line-height: 1;
+      color: var(--crimson-bright);
+      margin-bottom: 12px;
+    }
+
+    .quote-text {
+      font-size: 16px;
+      line-height: 1.55;
+      font-weight: 400;
+      color: #f2f2f2;
+      margin-bottom: 24px;
+    }
+
+    .signature {
+      font-family: 'Caveat', cursive;
+      font-size: 34px;
+      color: #ffffff;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+      display: inline-block;
+      padding-bottom: 2px;
+    }
+
+    .quote-footer {
+      margin-top: 48px;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    /* ================= CONTACT / FOOTER SECTION ================= */
+    .contact-section {
+      padding: 68px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .contact-heading {
+      font-size: clamp(32px, 3.6vw, 44px);
+      font-weight: 800;
+      line-height: 1.08;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .contact-sub {
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+      max-width: 310px;
+    }
+
+    .cta-circle-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--crimson-bright);
+    }
+
+    .cta-circle {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--crimson-bright);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.25s, color 0.25s;
+    }
+
+    .cta-circle-link:hover .cta-circle {
+      background: var(--crimson-bright);
+      color: #fff;
+    }
+
+    /* Contact Info List */
+    .contact-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .contact-row {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 13px;
+      color: #dcdcdc;
+    }
+
+    .contact-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .contact-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(224, 30, 30, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--crimson-bright);
+      flex-shrink: 0;
+    }
+
+    /* Right Hardware / Terminal Display Mockup */
+    .mockup-showcase {
+      background: linear-gradient(145deg, #161616, #0c0c0c);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85), 0 0 40px rgba(185, 22, 22, 0.12);
+    }
+
+    .mockup-screen {
+      background: #080808;
+      border: 1px solid #242424;
+      border-radius: 4px;
+      padding: 18px;
+    }
+
+    .mockup-dots {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .mockup-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #333;
+    }
+
+    .mockup-dots span:first-child {
+      background: var(--crimson-bright);
+    }
+
+    .mockup-banner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .mockup-banner h4 {
+      font-family: 'Anton', sans-serif;
+      font-size: 20px;
+      line-height: 1.1;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .mockup-banner h4 span {
+      color: var(--crimson-bright);
+    }
+
+    .mockup-code {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid #1d1d1d;
+      font-family: monospace;
+      font-size: 11px;
+      color: #9e9e9e;
+      line-height: 1.6;
+    }
+
+    .mockup-code strong {
+      color: var(--crimson-bright);
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding-top: 120px;
+      }
+
+      .hero-left, .hero-right {
+        align-items: center;
+        padding-bottom: 24px;
+      }
+
+      .hero-bio {
+        margin: 0 auto 24px;
+      }
+
+      .floating-tagline {
+        margin-top: 12px;
+        justify-content: center;
+      }
+
+      .stats-list {
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 24px;
+      }
+
+      .stat-item {
+        border-bottom: none;
+      }
+
+      .projects-grid,
+      .split-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .split-col {
+        padding: 40px 0;
+        border-right: none;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+
+      .quote-panel {
+        padding: 40px 28px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .topbar-nav {
+        display: none;
+      }
+
+      .portrait-frame {
+        height: 430px;
+      }
+    }
+  </style>
 </head>
 <body>
-    
+
+  <!-- ================= HERO SECTION ================= -->
+  <header class="hero" id="about">
+    <div class="hero-backdrop-text">PORTFOLIO</div>
+
+    <div class="container">
+      <!-- Top Bar -->
+      <nav class="topbar">
+        <div class="topbar-left">
+          <span class="role-top">IOT ENGINEER</span>
+          <span class="role-sub">EMBEDDED SYSTEMS</span>
+        </div>
+
+        <div class="topbar-nav">
+          <a href="#about">About</a>
+          <a href="#projects">Projects</a>
+          <a href="#education">Education & Skills</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <div class="topbar-right">
+          <span>MITS-DU GWALIOR</span>
+          <span class="sparkle">✦</span>
+        </div>
+      </nav>
+
+      <!-- Hero 3-Column Content -->
+      <div class="hero-grid">
+        <!-- Left Identity -->
+        <div class="hero-left">
+          <span class="script-hello">Hello, I'm</span>
+          <h1 class="hero-name">AJAY<br>DHAKAR</h1>
+          <div class="hero-subtitle">IOT DEVELOPER &amp;<br>AUTOMATION BUILDER</div>
+          <p class="hero-bio">
+            2nd-year B.Tech Internet of Things student at MITS-DU Gwalior. I design and build connected hardware, microcontroller firmware, and automated Python &amp; C++ systems that bridge sensors with real-world intelligence.
+          </p>
+          <div class="availability-pill">
+            <span class="globe-dot">●</span>
+            <span>OPEN FOR IOT COLLABORATIONS</span>
+          </div>
+        </div>
+
+        <!-- Center Portrait (Place 51106.jpg in the same directory) -->
+        <div class="hero-center">
+          <div class="portrait-frame">
+            <img src="51106.jpg" alt="Ajay Dhakar Portrait" />
+            <div class="portrait-rim-glow"></div>
+          </div>
+        </div>
+
+        <!-- Right Tagline & Key Metrics -->
+        <div class="hero-right">
+          <div class="floating-tagline">
+            <div class="tagline-ring"><span class="sparkle">✦</span></div>
+            <div>Turning sensor data<br>into smart automated<br>hardware systems.</div>
+          </div>
+
+          <div class="stats-list">
+            <div class="stat-item">
+              <div class="stat-num">2ND</div>
+              <div class="stat-label">YEAR B.TECH<br>IOT BRANCH</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">4+</div>
+              <div class="stat-label">CORE TECH<br>DOMAINS</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-num">24/7</div>
+              <div class="stat-label">CONNECTED<br>SYSTEMS FOCUS</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= SELECTED PROJECTS ================= -->
+  <section class="projects-section" id="projects">
+    <div class="container">
+      <div class="section-header-row">
+        <h2 class="section-title-bar">SELECTED IOT PROJECTS</h2>
+        <a href="#contact" class="view-all-link">COLLABORATE ON HARDWARE <span>→</span></a>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 01 -->
+        <article class="project-card">
+          <div class="project-thumb thumb-dark">
+            <span class="thumb-badge">EMBEDDED TELEMETRY</span>
+            <div class="thumb-headline">REAL-TIME SENSOR NODE</div>
+            <div class="thumb-specs">
+              <span>ESP32</span>
+              <span>C++</span>
+              <span>MQTT</span>
+            </div>
+          </div>
+          <div class="project-meta">
+            <div class="project-meta-left">
+              <span class="project-index">01</span>
+              <div>
+                <div class="project-title">SMART TELEMETRY HUB</div>
+                <div class="project-cat">MICROCONTROLLER &amp; CLOUD</div>
+              </div>
+            </div>
+            <span class="project-arrow">→</span>
+          </div>
+        </article>
+
+        <!-- Project 02 (High-contrast light card matching reference) -->
+        <article class="project-card">
+          <div class="project-thumb thumb-light">
+            <span class="thumb-badge">AUTOMATION SYSTEM</span>
+            <div class="thumb-headline">Intelligent Relay &amp; Sensor Control</div>
+            <div class="thumb-specs">
+              <span>Arduino</span>
+              <span>Actuators</span>
+              <span>Auto-Trigger</span>
+            </div>
+          </div>
+          <div class="project-meta">
+            <div class="project-meta-left">
+              <span class="project-index">02</span>
+              <div>
+                <div class="project-title">HOME &amp; LAB AUTOMATION</div>
+                <div class="project-cat">EMBEDDED CONTROL SYSTEM</div>
+              </div>
+            </div>
+            <span class="project-arrow">→</span>
+          </div>
+        </article>
+
+        <!-- Project 03 -->
+        <article class="project-card">
+          <div class="project-thumb thumb-crimson">
+            <span class="thumb-badge">PYTHON ANALYTICS</span>
+            <div class="thumb-headline">EDGE DATA PIPELINE</div>
+            <div class="thumb-specs">
+              <span>Python</span>
+              <span>Serial I/O</span>
+              <span>Alerts</span>
+            </div>
+          </div>
+          <div class="project-meta">
+            <div class="project-meta-left">
+              <span class="project-index">03</span>
+              <div>
+                <div class="project-title">IOT MONITORING SUITE</div>
+                <div class="project-cat">PYTHON AUTOMATION &amp; LOGGING</div>
+              </div>
+            </div>
+            <span class="project-arrow">→</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= EDUCATION & SKILLS / WORK PROCESS / QUOTE ================= -->
+  <section class="split-section" id="education">
+    <div class="container">
+      <div class="split-grid">
+
+        <!-- Column 1: Education & Skills -->
+        <div class="split-col">
+          <h2 class="col-heading">EDUCATION &amp; SKILLS</h2>
+
+          <div class="sub-label">EDUCATION</div>
+          <div class="edu-item">
+            <div>
+              <div class="edu-degree">B.Tech in Internet of Things (IoT)</div>
+              <div class="edu-inst">MITS-DU Gwalior • 2nd Year</div>
+            </div>
+            <div class="edu-year">PRESENT</div>
+          </div>
+
+          <div class="edu-item">
+            <div>
+              <div class="edu-degree">Embedded Systems &amp; Automation Lab</div>
+              <div class="edu-inst">Microcontrollers, Sensors &amp; Wireless Protocols</div>
+            </div>
+            <div class="edu-year">CORE</div>
+          </div>
+
+          <div class="sub-label" style="margin-top: 28px;">TECHNICAL SKILLS</div>
+          <div class="skills-wrap">
+            <span class="skill-chip">PYTHON</span>
+            <span class="skill-chip">C++</span>
+            <span class="skill-chip">MICROCONTROLLERS</span>
+            <span class="skill-chip">AUTOMATION SYSTEMS</span>
+            <span class="skill-chip">ESP32 / ARDUINO</span>
+            <span class="skill-chip">SENSOR INTERFACING</span>
+            <span class="skill-chip">IOT ARCHITECTURE</span>
+            <span class="skill-chip">EMBEDDED C</span>
+          </div>
+        </div>
+
+        <!-- Column 2: Engineering Process -->
+        <div class="split-col">
+          <h2 class="col-heading">BUILD PROCESS</h2>
+
+          <div class="process-list">
+            <div class="process-step">
+              <span class="step-num">01</span>
+              <div class="step-icon-box">◎</div>
+              <div>
+                <div class="step-title">SENSE &amp; DEFINE</div>
+                <div class="step-desc">Identifying physical variables, power budgets, and hardware constraints.</div>
+              </div>
+            </div>
+
+            <div class="process-step">
+              <span class="step-num">02</span>
+              <div class="step-icon-box">⚡</div>
+              <div>
+                <div class="step-title">CIRCUIT &amp; ARCHITECTURE</div>
+                <div class="step-desc">Selecting microcontrollers, sensors, and communication protocols.</div>
+              </div>
+            </div>
+
+            <div class="process-step">
+              <span class="step-num">03</span>
+              <div class="step-icon-box">&lt;/&gt;</div>
+              <div>
+                <div class="step-title">FIRMWARE IN C++ &amp; PYTHON</div>
+                <div class="step-desc">Writing reliable low-level C++ control loops and Python data handlers.</div>
+              </div>
+            </div>
+
+            <div class="process-step">
+              <span class="step-num">04</span>
+              <div class="step-icon-box">⚙</div>
+              <div>
+                <div class="step-title">AUTOMATE &amp; INTEGRATE</div>
+                <div class="step-desc">Connecting edge nodes with automated triggers and live dashboards.</div>
+              </div>
+            </div>
+
+            <div class="process-step">
+              <span class="step-num">05</span>
+              <div class="step-icon-box">➤</div>
+              <div>
+                <div class="step-title">TEST &amp; DEPLOY</div>
+                <div class="step-desc">Validating real-world hardware stability, latency, and fault recovery.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 3: Crimson Quote Panel -->
+        <aside class="quote-panel">
+          <div>
+            <div class="quote-marks">“</div>
+            <p class="quote-text">
+              True automation is not just connecting devices—it is giving hardware the intelligence to act reliably on its own.
+            </p>
+            <div class="signature">Ajay Dhakar</div>
+          </div>
+
+          <div class="quote-footer">
+            LET'S BUILD SOMETHING<br>
+            SMART TOGETHER.<br>
+            <span class="sparkle" style="margin-top: 8px;">✦</span>
+          </div>
+        </aside>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT / FOOTER SECTION ================= -->
+  <footer class="contact-section" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+
+        <!-- Left CTA -->
+        <div>
+          <h2 class="contact-heading">LET'S WORK<br>TOGETHER <span class="sparkle">✦</span></h2>
+          <p class="contact-sub">
+            Currently working on IoT prototypes and open to hardware projects, hackathons, and technical collaborations.
+          </p>
+          <a href="mailto:dhakarajay2005@gmail.com" class="cta-circle-link">
+            <span class="cta-circle">→</span>
+            <span>SEND AN EMAIL</span>
+          </a>
+        </div>
+
+        <!-- Center Contact Details -->
+        <div class="contact-list">
+          <a href="mailto:dhakarajay2005@gmail.com" class="contact-row">
+            <span class="contact-icon">✉</span>
+            <span>dhakarajay2005@gmail.com</span>
+          </a>
+          <div class="contact-row">
+            <span class="contact-icon">🎓</span>
+            <span>MITS-DU Gwalior • B.Tech IoT (2nd Year)</span>
+          </div>
+          <div class="contact-row">
+            <span class="contact-icon">⚙</span>
+            <span>Python • C++ • Microcontrollers • Automation</span>
+          </div>
+          <div class="contact-row">
+            <span class="contact-icon">📍</span>
+            <span>Gwalior, Madhya Pradesh, India</span>
+          </div>
+        </div>
+
+        <!-- Right Telemetry Mockup -->
+        <div class="mockup-showcase">
+          <div class="mockup-screen">
+            <div class="mockup-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="mockup-banner">
+              <h4>WE BUILD<br><span>CONNECTED</span><br>SYSTEMS</h4>
+              <span class="sparkle" style="font-size: 22px;">✦</span>
+            </div>
+            <div class="mockup-code">
+              <strong>node@ajay-iot:~$</strong> status --active<br>
+              &gt; MCU: ONLINE | C++ &amp; PYTHON READY<br>
+              &gt; CONTACT: dhakarajay2005@gmail.com
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
 </body>
 </html>
